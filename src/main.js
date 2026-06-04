@@ -10,10 +10,18 @@ const evaluateButton = document.querySelector('#btnEvaluar');
 
 const chartElement = document.querySelector('#participationChart');
 
+/* =========================
+   GRÁFICA
+========================= */
+
 new Chart(chartElement, {
   type: 'bar',
   data: {
-    labels: ['Agricultura', 'Tecnologia', 'Emprendimiento'],
+    labels: [
+      'Agricultura',
+      'Tecnología',
+      'Emprendimiento'
+    ],
     datasets: [
       {
         label: 'Participantes estimados',
@@ -24,6 +32,7 @@ new Chart(chartElement, {
   },
   options: {
     responsive: true,
+    maintainAspectRatio: true,
     plugins: {
       legend: {
         display: true
@@ -40,41 +49,90 @@ new Chart(chartElement, {
   }
 });
 
-// Problema intencional: al hacer clic se ejecuta una funcion que no existe.
-// Tu mision: revisa la consola, corrige el error y cambia el texto del boton por uno mas claro.
+/* =========================
+   DIAGNÓSTICO RÁPIDO
+========================= */
+
+function mostrarDiagnosticoRapido() {
+  showMessage(
+    'Diagnóstico rápido: revisa accesibilidad, usabilidad, validación de formularios y diseño responsive.',
+    'success'
+  );
+}
+
 evaluateButton.addEventListener('click', () => {
   mostrarDiagnosticoRapido();
 });
+
+/* =========================
+   FORMULARIO
+========================= */
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const data = Object.fromEntries(new FormData(form));
+
   const name = data.studentName?.trim();
   const email = data.studentEmail?.trim();
   const workshop = data.workshop;
   const phone = data.phone?.trim();
-  const accepted = document.querySelector('#acceptTerms').checked;
 
-  // Problemas intencionales:
-  // 1. La validacion del telefono es demasiado debil.
-  // 2. No se valida si el usuario acepto los terminos.
-  // 3. El mensaje podria ser mas claro para el usuario.
-  if (!name || !email || !workshop || !phone) {
-    showMessage('Debes completar todos los campos.', 'error');
+  const accepted =
+    document.querySelector('#acceptTerms').checked;
+
+  const phoneRegex = /^\d{10}$/;
+
+  const errors = [];
+
+  if (!name) {
+    errors.push('Debes ingresar tu nombre completo.');
+  }
+
+  if (!email) {
+    errors.push('Debes ingresar un correo electrónico.');
+  }
+
+  if (!workshop) {
+    errors.push('Debes seleccionar un taller.');
+  }
+
+  if (!phone) {
+    errors.push('Debes ingresar un número de teléfono.');
+  } else if (!phoneRegex.test(phone)) {
+    errors.push(
+      'El teléfono debe contener exactamente 10 dígitos.'
+    );
+  }
+
+  if (!accepted) {
+    errors.push(
+      'Debes aceptar el tratamiento de datos para continuar.'
+    );
+  }
+
+  if (errors.length > 0) {
+    showMessage(errors.join(' '), 'error');
     return;
   }
 
-  if (phone.length < 7) {
-    showMessage('El telefono no parece valido.', 'error');
-    return;
-  }
+  showMessage(
+    `Registro exitoso. ${name}, te has inscrito en el taller "${workshop}". Hemos registrado tu información correctamente.`,
+    'success'
+  );
 
-  showMessage(`Registro recibido para ${name}. Taller seleccionado: ${workshop}.`, 'success');
   form.reset();
 });
 
+/* =========================
+   MENSAJES
+========================= */
+
 function showMessage(message, type) {
-  formMessage.className = type === 'success' ? 'message-success mt-3' : 'message-error mt-3';
+  formMessage.className =
+    type === 'success'
+      ? 'message-success mt-3'
+      : 'message-error mt-3';
+
   formMessage.textContent = message;
 }

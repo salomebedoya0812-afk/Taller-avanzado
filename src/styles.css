@@ -12,7 +12,12 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--color-text);
   background: #f8fafc;
+  line-height: 1.6;
 }
+
+/* =========================
+   HEADER
+========================= */
 
 .site-header {
   background: rgba(255, 255, 255, 0.95);
@@ -24,27 +29,58 @@ body {
 
 .navbar-brand {
   color: var(--color-primary);
+  font-weight: 700;
 }
+
+/* =========================
+   HERO
+========================= */
 
 .hero-section {
   background:
-    radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 30%),
-    linear-gradient(135deg, #ffffff 0%, #eef8ff 100%);
-}
-
-/* Problema intencional: este texto tiene contraste debil. Mejoralo. */
-.texto-bajo-contraste {
-  color: #b3b3b3;
+    radial-gradient(circle at top left,
+    rgba(34, 197, 94, 0.18),
+    transparent 30%),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #eef8ff 100%
+    );
 }
 
 .hero-image {
   background: white;
   border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: var(--radius-lg);
 }
+
+/* Mejora de contraste */
+
+.texto-bajo-contraste {
+  color: #444444;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* =========================
+   TARJETAS
+========================= */
 
 .card,
 .feature-box {
   border-radius: var(--radius-lg);
+}
+
+.card-problema {
+  border: 1px solid rgba(20, 83, 45, 0.15);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
 .feature-box {
@@ -54,14 +90,47 @@ body {
   box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
 }
 
+/* Iconos */
+
 .feature-box i,
 .card-problema i {
   color: var(--color-primary);
 }
 
-.card-problema {
-  border: 1px solid rgba(20, 83, 45, 0.15);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+/* =========================
+   EFECTOS HOVER
+   (Optimizado)
+========================= */
+
+.card-problema,
+.feature-box {
+  transition: transform 0.3s ease;
+}
+
+.card-problema:hover,
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.btn {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.form-label {
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.75rem;
 }
 
 .form-control:focus,
@@ -70,6 +139,10 @@ body {
   border-color: var(--color-accent);
   box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.16);
 }
+
+/* =========================
+   MENSAJES
+========================= */
 
 .message-success {
   padding: 0.9rem 1rem;
@@ -87,26 +160,34 @@ body {
   border: 1px solid #fecaca;
 }
 
-/* Problema intencional: estas reglas estan repetidas y pueden optimizarse. */
-.card-problema:hover {
-  transform: translateY(-4px);
-  transition: 0.2s ease;
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  font-size: 0.95rem;
 }
 
-.feature-box:hover {
-  transform: translateY(-4px);
-  transition: 0.2s ease;
-}
+/* =========================
+   RESPONSIVE
+========================= */
 
-.btn:hover {
-  transform: translateY(-1px);
-  transition: 0.2s ease;
-}
+@media (max-width: 768px) {
 
-@media (max-width: 575.98px) {
   .hero-section {
     text-align: center;
   }
+
+  .hero-section .btn {
+    width: 100%;
+  }
+
+  .hero-image {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
 
   .display-5 {
     font-size: 2.1rem;
@@ -114,5 +195,10 @@ body {
 
   .lead {
     font-size: 1rem;
+  }
+
+  .card-body,
+  .feature-box {
+    padding: 1.25rem;
   }
 }
